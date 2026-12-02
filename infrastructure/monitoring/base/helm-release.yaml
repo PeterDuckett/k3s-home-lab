@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      # Track the 93.x line. Check for newer majors periodically.
+      # Track the 94.x line. Check for newer majors periodically.
       version: "94.x"
       sourceRef:
         kind: HelmRepository
