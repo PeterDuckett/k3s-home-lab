@@ -25,9 +25,10 @@ spec:
       retries: 3
   values:
     # recyclarr is a config-sync CLI tool (TRaSH guides -> Sonarr/
-    # Radarr), not a web app -- no Service/port. CRON_SCHEDULE keeps
-    # it running continuously and syncing on a schedule instead of
-    # running once and exiting. Config lives in configmap.yaml.
+    # Radarr) -- no Service/port. Since v9 it runs as a long-lived server
+    # that syncs on its own schedule (default: daily at midnight; set
+    # server.schedule.cron in settings.yml to change it). Config lives in
+    # configmap.yaml.
     controllers:
       main:
         pod:
@@ -43,9 +44,9 @@ spec:
               tag: "9"
             env:
               TZ: "Etc/UTC"
-              CRON_SCHEDULE: "0 */6 * * *"
             # RADARR_API_KEY, SONARR_API_KEY -- read via !env_var in
-            # recyclarr.yml.
+            # recyclarr.yml. RECYCLARR_API_KEY -- required by the v9 server
+            # (any random 32+ char string).
             envFrom:
               - secretRef:
                   name: recyclarr-secret

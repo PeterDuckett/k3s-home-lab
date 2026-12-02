@@ -1,5 +1,5 @@
-# Recyclarr config, synced from TRaSH Guides into Radarr and Sonarr every
-# 6h (CRON_SCHEDULE in release.yaml). Mounted as a directory at
+# Recyclarr config, synced from TRaSH Guides into Radarr and Sonarr once a
+# day at midnight (recyclarr v9 default schedule). Mounted as a directory at
 # /config/configs, so edits here reach the pod without a restart. API keys
 # come from env (recyclarr-secret, synced from Infisical /Downloads/Recyclarr).
 #
