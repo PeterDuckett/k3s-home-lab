@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: "5.x"
+      version: "5.4.0"
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -34,7 +34,7 @@ spec:
           main:
             image:
               repository: lscr.io/linuxserver/doplarr
-              tag: latest
+              tag: "null-ls142"
             env:
               PUID: "1000"
               PGID: "1000"

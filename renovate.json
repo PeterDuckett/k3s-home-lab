@@ -48,12 +48,87 @@
       "automerge": false
     },
     {
-      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard.",
+      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard. Rancher was an unbounded >=2.14.0 range before being pinned.",
       "matchPackageNames": [
         "app-template",
-        "longhorn"
+        "longhorn",
+        "rancher"
       ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "linuxserver.io tags are <app version>-ls<build>; a new -ls build of the same app version is a revision.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/**",
+        "!lscr.io/linuxserver/qbittorrent",
+        "!lscr.io/linuxserver/doplarr"
+      ],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?(\\.(?<build>\\d+))?-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "qBittorrent tags carry the libtorrent version too (5.3.1_v2.1.3-ls494); only the qBittorrent version and -ls build are compared.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/qbittorrent"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v\\d+\\.\\d+\\.\\d+-ls(?<build>\\d+)$"
+    },
+    {
+      "description": "linuxserver doplarr has no upstream version in its tags (null-lsNNN); track the -ls build number.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/doplarr"
+      ],
+      "versioning": "regex:^null-ls(?<major>\\d+)$"
+    },
+    {
+      "description": "sdr-enthusiasts images only publish build-numbered tags. They rebuild often, so batch them weekly.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/**",
+        "!ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder"
+      ],
+      "versioning": "regex:^latest-build-(?<major>\\d+)$",
+      "groupName": "sdr-enthusiasts feeders",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "Ultrafeeder must stay on the telegraf variant (metrics); see apps/base/adsb-ultrafeeder/release.yaml.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder"
+      ],
+      "versioning": "regex:^telegraf-build-(?<major>\\d+)$",
+      "groupName": "sdr-enthusiasts feeders",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "apt-cacher-ng is rebuilt daily with date tags (latest-YYYYMMDD); check weekly.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/apt-cacher-ng$/"
+      ],
+      "versioning": "regex:^latest-(?<major>\\d{8})$",
+      "schedule": [
+        "before 6am on monday"
+      ]
     }
   ]
 }

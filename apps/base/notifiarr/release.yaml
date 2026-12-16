@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: app-template
-      version: "5.x"
+      version: "5.4.0"
       sourceRef:
         kind: HelmRepository
         name: bjw-s
@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: golift/notifiarr
-              tag: latest
+              tag: "v0.10.1"
             env:
               TZ: "Etc/UTC"
               DN_API_KEY:
