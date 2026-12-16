@@ -34,7 +34,7 @@ spec:
           main:
             image:
               repository: lscr.io/linuxserver/doplarr
-              tag: latest
+              tag: "null-ls142"
             env:
               PUID: "1000"
               PGID: "1000"

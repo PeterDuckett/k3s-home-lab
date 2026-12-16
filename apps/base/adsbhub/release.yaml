@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sdr-enthusiasts/docker-adsbhub
-              tag: latest
+              tag: "latest-build-546"
               pullPolicy: Always
             env:
               TZ: "Europe/London"

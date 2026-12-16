@@ -32,7 +32,7 @@ spec:
           main:
             image:
               repository: lscr.io/linuxserver/mylar3
-              tag: latest
+              tag: "v0.11.0-ls284"
             env:
               PUID: "1000"
               PGID: "1000"

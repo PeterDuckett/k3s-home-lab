@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sdr-enthusiasts/docker-opensky-network
-              tag: latest
+              tag: "latest-build-861"
               pullPolicy: Always
             env:
               TZ: "Europe/London"

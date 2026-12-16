@@ -23,13 +23,14 @@
   },
   "packageRules": [
     {
-      "description": "Low-risk updates merge themselves. The repo has no CI, so there are no checks to wait for.",
+      "description": "Patches and digests merge straight into main with no PR (branch automerge; main is unprotected and the repo has no CI). Helm charts use x.y.x ranges, so Flux applies chart patches itself and Renovate only sees minor/major.",
       "matchUpdateTypes": [
         "patch",
         "digest"
       ],
       "automerge": true,
-      "ignoreTests": true
+      "ignoreTests": true,
+      "automergeType": "branch"
     },
     {
       "description": "Cilium is pinned to 1.19.7: 1.19.8+ and 1.20.2 need kernel BTF, which the Pi worker kernels lack, and pod networking on those nodes stops (cilium/cilium#48778). See infrastructure/cilium/base/helm-release.yaml.",
@@ -39,21 +40,118 @@
       "enabled": false
     },
     {
-      "description": "Flux controllers and CRDs must move together; upgrade by regenerating gotk-components.yaml.",
+      "description": "Flux controllers and CRDs must move together; Renovate groups them. Minor/major need review; patches automerge.",
       "matchPackageNames": [
         "fluxcd/flux2",
         "ghcr.io/fluxcd/**"
       ],
       "groupName": "flux",
-      "automerge": false
+      "automerge": false,
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ]
     },
     {
-      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard.",
+      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard; their patches still automerge. app-template stays on the 5.x range, so this only gates a new major.",
       "matchPackageNames": [
         "app-template",
-        "longhorn"
+        "longhorn",
+        "rancher"
       ],
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ]
+    },
+    {
+      "description": "linuxserver.io tags are <app version>-ls<build>; a new -ls build of the same app version is a revision.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/**",
+        "!lscr.io/linuxserver/qbittorrent",
+        "!lscr.io/linuxserver/doplarr"
+      ],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?(\\.(?<build>\\d+))?-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "qBittorrent tags carry the libtorrent version too (5.3.1_v2.1.3-ls494); only the qBittorrent version and -ls build are compared.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/qbittorrent"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v\\d+\\.\\d+\\.\\d+-ls(?<build>\\d+)$"
+    },
+    {
+      "description": "linuxserver doplarr has no upstream version in its tags (null-lsNNN); track the -ls build number.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "lscr.io/linuxserver/doplarr"
+      ],
+      "versioning": "regex:^null-ls(?<major>\\d+)$"
+    },
+    {
+      "description": "sdr-enthusiasts images only publish build-numbered tags. They rebuild often, so batch them weekly.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/**",
+        "!ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder"
+      ],
+      "versioning": "regex:^latest-build-(?<major>\\d+)$",
+      "groupName": "sdr-enthusiasts feeders",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "Ultrafeeder must stay on the telegraf variant (metrics); see apps/base/adsb-ultrafeeder/release.yaml.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder"
+      ],
+      "versioning": "regex:^telegraf-build-(?<major>\\d+)$",
+      "groupName": "sdr-enthusiasts feeders",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "apt-cacher-ng is rebuilt daily with date tags (latest-YYYYMMDD); check weekly.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/apt-cacher-ng$/"
+      ],
+      "versioning": "regex:^latest-(?<major>\\d{8})$",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "These tags are just rebuild counters (build number, -ls build, date), so every new tag is effectively a patch: automerge. Merged straight into main with no PR.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/**",
+        "lscr.io/linuxserver/doplarr",
+        "/apt-cacher-ng$/"
+      ],
+      "automerge": true,
+      "ignoreTests": true,
+      "automergeType": "branch"
     }
   ]
 }

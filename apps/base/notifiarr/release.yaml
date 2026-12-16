@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: golift/notifiarr
-              tag: latest
+              tag: "v0.10.1"
             env:
               TZ: "Etc/UTC"
               DN_API_KEY:

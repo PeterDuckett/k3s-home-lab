@@ -41,7 +41,7 @@ spec:
           main:
             image:
               repository: haveagitgat/tdarr
-              tag: latest
+              tag: "3.13.00"
             env:
               PUID: "1000"
               PGID: "1000"

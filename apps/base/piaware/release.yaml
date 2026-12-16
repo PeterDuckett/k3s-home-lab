@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sdr-enthusiasts/docker-piaware
-              tag: latest
+              tag: "latest-build-683"
               pullPolicy: Always
             env:
               TZ: "Europe/London"
