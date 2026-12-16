@@ -39,22 +39,30 @@
       "enabled": false
     },
     {
-      "description": "Flux controllers and CRDs must move together; upgrade by regenerating gotk-components.yaml.",
+      "description": "Flux controllers and CRDs must move together; Renovate groups them. Minor/major need review; patches automerge.",
       "matchPackageNames": [
         "fluxcd/flux2",
         "ghcr.io/fluxcd/**"
       ],
       "groupName": "flux",
-      "automerge": false
+      "automerge": false,
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ]
     },
     {
-      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard. Rancher was an unbounded >=2.14.0 range before being pinned.",
+      "description": "High-impact upgrades only get a PR when approved on the Dependency Dashboard; their patches still automerge. app-template stays on the 5.x range, so this only gates a new major.",
       "matchPackageNames": [
         "app-template",
         "longhorn",
         "rancher"
       ],
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ]
     },
     {
       "description": "linuxserver.io tags are <app version>-ls<build>; a new -ls build of the same app version is a revision.",
@@ -129,6 +137,19 @@
       "schedule": [
         "before 6am on monday"
       ]
+    },
+    {
+      "description": "These tags are just rebuild counters (build number, -ls build, date), so every new tag is effectively a patch: automerge.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sdr-enthusiasts/**",
+        "lscr.io/linuxserver/doplarr",
+        "/apt-cacher-ng$/"
+      ],
+      "automerge": true,
+      "ignoreTests": true
     }
   ]
 }
