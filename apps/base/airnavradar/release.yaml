@@ -36,7 +36,7 @@ spec:
             image:
               # AirNav Radar (formerly RadarBox).
               repository: ghcr.io/sdr-enthusiasts/docker-airnavradar
-              tag: "latest-build-906"
+              tag: "latest-build-908"
               pullPolicy: Always
             env:
               TZ: "Europe/London"

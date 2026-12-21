@@ -43,7 +43,7 @@ spec:
               # :telegraf is required for any metrics output (Prometheus or
               # InfluxDB). Confirmed /usr/bin/telegraf is genuinely absent
               # from :latest by execing into the running pod.
-              tag: "telegraf-build-1004"
+              tag: "telegraf-build-1006"
               pullPolicy: Always
             securityContext:
               # Required for raw RTL-SDR USB dongle access via /dev/bus/usb.

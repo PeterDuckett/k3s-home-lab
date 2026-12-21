@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sdr-enthusiasts/docker-planefinder
-              tag: "latest-build-558"
+              tag: "latest-build-561"
               pullPolicy: Always
             env:
               TZ: "Europe/London"

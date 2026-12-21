@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sdr-enthusiasts/docker-flightradar24
-              tag: "latest-build-875"
+              tag: "latest-build-878"
               pullPolicy: Always
             env:
               TZ: "Europe/London"
