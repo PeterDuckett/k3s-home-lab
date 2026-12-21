@@ -32,7 +32,7 @@ spec:
           main:
             image:
               repository: mbentley/apt-cacher-ng
-              tag: "latest-20261216"
+              tag: "latest-20261220"
               pullPolicy: Always
             env:
               TZ: "Europe/London"
